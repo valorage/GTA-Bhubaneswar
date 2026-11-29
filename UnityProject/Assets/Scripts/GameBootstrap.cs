@@ -13,6 +13,9 @@ public class GameBootstrap : MonoBehaviour
 
     private void Awake()
     {
+        // Legacy first-person prototype is disabled in favor of ThirdPersonGameBootstrap.
+        return;
+
         Physics.gravity = new Vector3(0, -20f, 0);
         CreateGround();
         CreateRoad();
