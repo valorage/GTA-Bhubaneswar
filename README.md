@@ -28,13 +28,15 @@ Set these five rules from day one. Changing them later is much harder.
     About ₹30,000 – 60,000 gets you started: Claude, assets and AI testing, using the computer you already have. Everything after that is decided by what players tell you.
     First step: set up the Unity project structure and build the Odia AI shopkeeper.
 
-## Implemented first vertical slice
+## Current slice: Master Canteen, Bhubaneswar
 
-This repository now includes:
+A small, fully 3D piece of Bhubaneswar around Master Canteen Square, built to grow area by area.
 
-- `UnityProject`: a runtime-generated playable Bhubaneswar demo with movement, a mission marker, landmarks, save/load, and an Odia NPC panel.
-- `server`: a Spring Boot REST API with an Odia fallback conversation service.
-- `UnityProject/Assets/Data/missions.json`: starter data-driven mission and NPC definitions.
-- `DEVELOPMENT.md`: setup and run instructions.
+- `UnityProject`: a third-person Unity game. You play Subham, who lives near the square. The area includes Janpath, Station Road, the railway station, lanes with houses and shops, signals, traffic (cars, autos, bikes, buses), about 100 pedestrians, police with a 3-star wanted level, and day and night.
+- Three story missions (data in `UnityProject/Assets/Resources/Data/game-data.json`):
+  1. **Khira Packet**: buy milk from Bapi Bhai. He brings up your family's old dues.
+  2. **Chain Snatcher**: chase a snatcher on your scooter and bring back Sabita Apa's chain.
+  3. **Jagu's Parcel**: carry a parcel past a police checkpoint, then decide whether to hand it to Rabi or to the Inspector.
+- `server`: a Spring Boot server for live NPC conversations through Claude (`POST /api/npc/talk`). The shopkeeper answers whatever you type in Odia, with an English subtitle, and can actually sell items, take dues or call the police. NPC personalities are in `server/src/main/resources/npcs.json`. Without credentials it falls back to simple offline replies.
 
-The first playable scope is intentionally limited. It establishes the project structure and core services without pretending to be a full open-world GTA-scale game.
+See `DEVELOPMENT.md` for how to run it.
