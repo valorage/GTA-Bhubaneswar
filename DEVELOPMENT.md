@@ -1,55 +1,66 @@
-# GTA Bhubaneswar Development Guide
+# Development
 
-## First playable vertical slice
+## 1. NPC conversation server (Spring Boot)
 
-The demo is currently a runtime-generated environment with:
+Needs JDK 17+ and Maven. IntelliJ's bundled ones work.
 
-- First-person movement (WASD, mouse, Shift)
-- Bhubaneswar-style landmarks and market area
-- A one-mission walkthrough
-- An Odia shopkeeper dialogue panel
-- A local Spring Boot NPC API
-- Position saves in Unity persistent storage
-
-## Run the AI server
-
-Prerequisites: Java 17 and Maven.
-
-```powershell
+```bash
 cd server
-mvn spring-boot:run
+# Live AI replies: sign in once with Anthropic's CLI (browser sign-in, no key to copy)
+ant auth login          # or set ANTHROPIC_API_KEY
+mvn spring-boot:run     # http://localhost:8080
 ```
 
-Health check:
+Check it with `curl localhost:8080/api/health`. `npcBrain` shows `claude (claude-opus-5-5)` or `offline rules`.
 
-```powershell
-Invoke-RestMethod http://localhost:8080/api/health
+Settings (environment variables):
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | 8080 | server port |
+| `NPC_AI_ENABLED` | true | `false` forces offline replies (no API cost) |
+| `NPC_AI_MODEL` | claude-opus-5-5 | Claude model |
+| `NPC_AI_EFFORT` | low | low / medium / high: reply speed vs. depth |
+
+The server uses Claude's server-side fallbacks: if a safety classifier declines a reply, the server retries on a fallback model automatically. If Claude is unreachable or the credentials fail, the server uses keyword-based offline replies instead, so the game always keeps working.
+
+Add or change characters in `server/src/main/resources/npcs.json`. Their shop items and prices come from the game's `game-data.json`.
+
+## 2. Unity game
+
+Open `UnityProject` in **Unity 2022.3 LTS** (made with 2022.3.62f3), open `Assets/Scenes/Demo.unity` and press Play. The whole map is generated when the scene starts.
+
+The game talks to `http://localhost:8080`. To use another server address, set `NPC_SERVER_URL` before starting Unity. If the server is not running, the shopkeeper still answers with offline replies, shown with an "offline" hint.
+
+### Controls
+
+| Key | Action |
+|---|---|
+| WASD / arrows, mouse | move, camera |
+| Shift / Space | run / jump (handbrake while driving) |
+| E | talk / interact / start a mission |
+| F | get in or out of a vehicle (taking someone else's vehicle is a crime) |
+| LMB or Q | punch |
+| H | horn |
+| M | full map |
+| R | retry a failed mission |
+| F1 | help |
+| F9 | delete the save |
+
+When talking to an NPC, type anything in English, Odia, or romanized Odia, then press Enter.
+
+### Automated preview
+
+`Tools > Master Canteen > Capture Preview Screenshots`, or from the command line:
+
+```bash
+Unity.exe -batchmode -projectPath UnityProject -executeMethod PreviewCapture.Run -logFile unity.log
 ```
 
-## Run Unity
+This plays the scene, saves screenshots plus `report.txt` (including a gameplay smoke test) to `UnityProject/Captures/` (git-ignored), then exits.
 
-1. Open Unity Hub.
-2. Add `UnityProject` as a project.
-3. Open `Assets/Scenes/Demo.unity`.
-4. Start the Spring Boot server first.
-5. Press Play.
-6. Press WASD to move and `E` near Madhusmita to talk.
+## Notes
 
-## API
-
-`POST /api/chat`
-
-```json
-{"npcId":"market_shopkeeper","message":"Namaste","language":"or-IN"}
-```
-
-The server provides a local Odia fallback. External AI is intentionally not enabled until API cost, privacy, and provider choices are confirmed.
-
-## Next implementation steps
-
-1. Replace placeholder primitives with modeled and licensed assets.
-2. Load OSM-derived roads and buildings in chunks.
-3. Add the real mission loader for `Assets/Data/missions.json`.
-4. Add vehicle and police gameplay systems.
-5. Add provider-specific AI integration behind a server interface.
-
+- Odia text is shown in romanized form, because Unity's IMGUI can't shape Odia script. The server also returns Odia script (`odia`), ready for a future text-to-speech voice.
+- The map is an approximation of Master Canteen Square, not a survey-accurate copy.
+- Dialogue should be reviewed by a native Odia speaker.

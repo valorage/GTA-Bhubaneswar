@@ -19,3 +19,6 @@ server/target/
 # OS
 .DS_Store
 Thumbs.db
+
+# Preview screenshots from Tools > Master Canteen > Capture
+UnityProject/Captures/

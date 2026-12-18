@@ -1,0 +1,87 @@
+{
+  "npcs": [
+    {
+      "id": "bapi_bhai",
+      "name": "Bapi Bhai",
+      "role": "Owner of Bapi Bhai General Store (dairy and grocery), Kharavel Nagar lane",
+      "items": [
+        { "id": "milk", "name": "Milk packet (500 ml)", "odiaName": "Khira packet", "price": 30, "stock": 24, "keywords": ["milk", "khira", "kheera", "kshira", "dudh", "doodh", "କ୍ଷୀର"] },
+        { "id": "bread", "name": "Bread loaf", "odiaName": "Pauruti", "price": 40, "stock": 10, "keywords": ["bread", "pauruti", "pau ruti", "ପାଉଁରୁଟି"] },
+        { "id": "eggs", "name": "Eggs (6)", "odiaName": "Anda", "price": 45, "stock": 12, "keywords": ["egg", "eggs", "anda", "ଅଣ୍ଡା"] },
+        { "id": "biscuits", "name": "Biscuit packet", "odiaName": "Biscuit", "price": 10, "stock": 30, "keywords": ["biscuit", "biscuits", "ବିସ୍କୁଟ"] },
+        { "id": "chocolate", "name": "Chocolate bar", "odiaName": "Chocolate", "price": 20, "stock": 15, "keywords": ["chocolate", "choco", "ଚକଲେଟ"] },
+        { "id": "water", "name": "Water bottle (1 L)", "odiaName": "Pani bottle", "price": 20, "stock": 20, "keywords": ["water", "pani", "paani", "ପାଣି"] }
+      ]
+    },
+    {
+      "id": "mama_chaiwala",
+      "name": "Mama (chai stall)",
+      "role": "Runs the roadside tea stall at the corner of Master Canteen Square",
+      "items": [
+        { "id": "cha", "name": "Cutting chai", "odiaName": "Cha", "price": 10, "stock": 99, "keywords": ["tea", "chai", "cha", "chaa", "ଚା"] },
+        { "id": "singada", "name": "Singada (samosa)", "odiaName": "Singada", "price": 10, "stock": 40, "keywords": ["singada", "singara", "samosa", "ସିଙ୍ଗଡ଼ା"] },
+        { "id": "bara_ghuguni", "name": "Bara-ghuguni plate", "odiaName": "Bara ghuguni", "price": 25, "stock": 30, "keywords": ["bara", "ghuguni", "vada", "ବରା", "ଘୁଗୁନି"] }
+      ]
+    }
+  ],
+  "missions": [
+    {
+      "id": "milk_run",
+      "title": "Khira Packet",
+      "giver": "Maa",
+      "summary": "Maa needs milk from Bapi Bhai's store.",
+      "reward": 50,
+      "intro": [
+        { "speaker": "Maa", "odiaRoman": "Subham, uthilu? Ja, Bapi Bhai dokanaru gote khira packet aniba. Ei nia eka sha tanka.", "english": "Subham, you're up? Go get a packet of milk from Bapi Bhai's shop. Here, take a hundred rupees." },
+        { "speaker": "Maa", "odiaRoman": "Aau suna, baki paisa pherei aniba. Rastare bula buli karibu nahin!", "english": "And listen, bring back the change. No wandering around on the way!" }
+      ],
+      "outro": [
+        { "speaker": "Maa", "odiaRoman": "Khira aanilu? Bapi Bhai ra baki chalisa tanka bi dei aasilu? Bhala pila!", "english": "Got the milk? And you cleared Bapi Bhai's forty rupees of dues too? Good boy!" },
+        { "speaker": "Maa", "odiaRoman": "Ei nia pachas tanka, tora pocket kharcha. Kintu Master Canteen aade bula buli kale sabadhan.", "english": "Here's fifty rupees, your pocket money. But be careful if you roam around Master Canteen." }
+      ],
+      "extra": [
+        { "speaker": "Maa", "odiaRoman": "Are! Bapi Bhai kichhi kahile nahin? Ama ra chalisa tanka baki achhi. Ja, sethi dei aa.", "english": "Hey! Didn't Bapi Bhai say anything? We owe him forty rupees. Go and pay it." },
+        { "speaker": "Maa", "odiaRoman": "Khira kouthi? Jaa, aagaru khira aana.", "english": "Where's the milk? Go and get the milk first." }
+      ]
+    },
+    {
+      "id": "chain_snatcher",
+      "title": "Chain Snatcher",
+      "giver": "Sabita Apa",
+      "summary": "A chain snatcher strikes at the Master Canteen bus stop.",
+      "reward": 300,
+      "intro": [
+        { "speaker": "Sabita Apa", "odiaRoman": "Aare bapa re! Mo chain! Chora! Chora!", "english": "Oh no! My chain! Thief! Thief!" },
+        { "speaker": "Passer-by", "odiaRoman": "Se bike re Unit-3 aade palauchhi! Jaldi gote gaadi dhara!", "english": "He's escaping on a bike towards Unit-3! Quick, grab a vehicle!" }
+      ],
+      "outro": [
+        { "speaker": "Sabita Apa", "odiaRoman": "Tume mo chain pherei aanila? Bhagaban tumaku bhala karantu, pua.", "english": "You brought my chain back? God bless you, son." },
+        { "speaker": "Sabita Apa", "odiaRoman": "Ei rakha, tini sha tanka. Na kahiba nahin.", "english": "Keep this, three hundred rupees. Don't say no." }
+      ],
+      "extra": [
+        { "speaker": "Snatcher", "odiaRoman": "Chhada mote! Chhada!", "english": "Let me go! Let go!" }
+      ]
+    },
+    {
+      "id": "jagu_parcel",
+      "title": "Jagu Bhai's Parcel",
+      "giver": "Jagu Bhai",
+      "summary": "A man at the station wants a parcel delivered. No questions asked.",
+      "reward": 500,
+      "intro": [
+        { "speaker": "Jagu Bhai", "odiaRoman": "Ei pila, kaam karibu? Gote chhota parcel Unit-3 ra Rabi garage ku pahanchei de. Paanch sha tanka.", "english": "Hey kid, want some work? Drop a small parcel at Rabi's garage in Unit-3. Five hundred rupees." },
+        { "speaker": "Jagu Bhai", "odiaRoman": "Tini minute bhitare. Aau parcel kholibu nahin. Bujhilu?", "english": "Within three minutes. And don't open the parcel. Got it?" }
+      ],
+      "outro": [
+        { "speaker": "Rabi", "odiaRoman": "Parcel aanilu? Dekhe... are! Ee ta sabu chori mobile!", "english": "Got the parcel? Let's see... hey! These are all stolen phones!" },
+        { "speaker": "Rabi", "odiaRoman": "Eita Jagu ra kaam. Tu ebe kana karibu? Mote dei de, na police ku nei jibu?", "english": "This is Jagu's racket. What will you do now? Give it to me, or take it to the police?" }
+      ],
+      "extra": [
+        { "speaker": "Rabi", "odiaRoman": "Police tora pachhare! Aagaru seita hatau, tapare aasa!", "english": "The police are right behind you! Lose them first, then come back!" },
+        { "speaker": "Inspector", "odiaRoman": "Sabas pila! Ei mobile gudika chori hoithila. Tora naa lekhi rakhuchhi.", "english": "Well done, lad! These phones were stolen. I'm noting down your name." },
+        { "speaker": "Rabi", "odiaRoman": "Bhala kalu. Jagu Bhai khusi hebe. Ei nia tora paanch sha.", "english": "Smart choice. Jagu Bhai will be pleased. Here's your five hundred." },
+        { "speaker": "Constable", "odiaRoman": "Ruk! Checking chaluchhi. Sei parcel re kana achhi?", "english": "Stop! This is a checkpoint. What's in that parcel?" }
+      ]
+    }
+  ]
+}
