@@ -22,18 +22,39 @@ public static class Build
         }
     }
 
+    private static Material emissiveTemplate;
+
+    // The city is built at runtime, so no scene asset references the Standard shader. In a
+    // WebGL build Unity then strips it and every material renders magenta. Loading these
+    // Standard materials from Resources forces the shader (and its emission variant) into the build.
     private static Material Template
     {
         get
         {
-            if (template == null)
-            {
-                GameObject probe = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                template = new Material(probe.GetComponent<Renderer>().sharedMaterial);
-                Kill(probe);
-            }
+            if (template == null) template = LoadTemplate("Materials/CityBase");
             return template;
         }
+    }
+
+    private static Material EmissiveTemplate
+    {
+        get
+        {
+            if (emissiveTemplate == null) emissiveTemplate = LoadTemplate("Materials/CityEmissive");
+            return emissiveTemplate;
+        }
+    }
+
+    private static Material LoadTemplate(string path)
+    {
+        Material asset = Resources.Load<Material>(path);
+        if (asset != null && asset.shader != null && asset.shader.isSupported) return new Material(asset);
+
+        Debug.LogWarning("Build: missing " + path + " in Resources; falling back to the primitive material.");
+        GameObject probe = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Material m = new Material(probe.GetComponent<Renderer>().sharedMaterial);
+        Kill(probe);
+        return m;
     }
 
     public static void Kill(Object obj)
@@ -48,7 +69,7 @@ public static class Build
         long key = ((long)k.r << 32) | ((long)k.g << 24) | ((long)k.b << 16) | ((long)k.a << 8)
                    | (long)(smoothness * 20) | ((long)(emission * 10) << 40);
         if (colorCache.TryGetValue(key, out Material m) && m != null) return m;
-        m = new Material(Template) { color = c, name = "Mat_" + ColorUtility.ToHtmlStringRGB(c), enableInstancing = true };
+        m = new Material(emission > 0f ? EmissiveTemplate : Template) { color = c, name = "Mat_" + ColorUtility.ToHtmlStringRGB(c), enableInstancing = true };
         m.SetFloat("_Glossiness", smoothness);
         if (emission > 0f)
         {

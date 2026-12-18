@@ -62,10 +62,12 @@ public class GameBootstrap : MonoBehaviour
         RenderSettings.fogMode = FogMode.Linear;
         RenderSettings.fogStartDistance = 140f;
         RenderSettings.fogEndDistance = 430f;
-        Shader sky = Shader.Find("Skybox/Procedural");
-        if (sky != null)
+        // Load the sky from Resources so the shader ships in WebGL builds (Shader.Find alone can't pull it in).
+        Material skyAsset = Resources.Load<Material>("Materials/CitySky");
+        Shader sky = skyAsset != null ? skyAsset.shader : Shader.Find("Skybox/Procedural");
+        if (sky != null && sky.isSupported)
         {
-            var mat = new Material(sky);
+            var mat = skyAsset != null ? new Material(skyAsset) : new Material(sky);
             mat.SetFloat("_AtmosphereThickness", 1.1f);
             mat.SetColor("_SkyTint", new Color(0.55f, 0.62f, 0.7f));
             RenderSettings.skybox = mat;
