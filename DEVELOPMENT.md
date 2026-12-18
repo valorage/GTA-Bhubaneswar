@@ -32,6 +32,12 @@ Open `UnityProject` in **Unity 2022.3 LTS** (made with 2022.3.62f3), open `Asset
 
 The game talks to `http://localhost:8080`. To use another server address, set `NPC_SERVER_URL` before starting Unity. If the server is not running, the shopkeeper still answers with offline replies, shown with an "offline" hint.
 
+### Play the 3D game in a browser
+
+With the Spring Boot server running, run `powershell -ExecutionPolicy Bypass -File .\Build-WebGL.ps1` from the repository root. The script builds a WebGL player from the current Unity project, installs it under the server's static files, and updates the running server's class output. Then open or reload `http://localhost:8080/`. The first Unity build can take several minutes. This machine's script uses the installed Unity 6 editor to build a disposable copy, leaving the Unity 2022.3 source project untouched; update the `$unity` path in the script if Unity is installed elsewhere.
+
+The root page launches the 3D game when a build is installed. The previous 2D browser demo remains available at `http://localhost:8080/demo.html`. In the browser game, click inside the game to capture the mouse; use WASD/arrows to move, mouse to look, Shift to run, Space to jump, E to interact, F for vehicles, and Q/left mouse to punch. WebGL support and hardware acceleration must be enabled in the browser.
+
 ### Controls
 
 | Key | Action |

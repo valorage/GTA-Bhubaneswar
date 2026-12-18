@@ -1,5 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_6000_0_OR_NEWER
+using PhysicMaterial = UnityEngine.PhysicsMaterial;
+using PhysicMaterialCombine = UnityEngine.PhysicsMaterialCombine;
+#endif
 
 public enum VehicleKind { Hatchback, Sedan, Taxi, Auto, Scooter, Motorbike, Bus, PoliceJeep }
 
