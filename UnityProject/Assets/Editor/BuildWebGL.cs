@@ -32,7 +32,8 @@ public static class BuildWebGL
             scenes = new[] { scene },
             locationPathName = Path.GetFullPath(output),
             target = BuildTarget.WebGL,
-            options = BuildOptions.None,
+            // GTA_WEBGL_DEV=1 makes a development build: crash messages then show real function names.
+            options = Environment.GetEnvironmentVariable("GTA_WEBGL_DEV") == "1" ? BuildOptions.Development : BuildOptions.None,
         };
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
