@@ -63,6 +63,7 @@ public class MissionSystem : MonoBehaviour
         Add(new MilkRunMission(), "milk_run");
         Add(new ChainSnatcherMission(), "chain_snatcher");
         Add(new JaguParcelMission(), "jagu_parcel");
+        Add(new MamuStationMission(), "mamu_station");
         RefreshMarker();
     }
 

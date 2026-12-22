@@ -11,6 +11,7 @@ public class TrafficAgent : MonoBehaviour
     public float distance;
     private Vehicle v;
     private float speed, cruise, blockedTime, honkCooldown;
+    private float contactHold; // touching the player or a driven car: stop dead instead of shoving it
 
     private void Start()
     {
@@ -27,6 +28,14 @@ public class TrafficAgent : MonoBehaviour
         if (v.PhysicsMode || lane == null) return;
         float dt = Time.fixedDeltaTime;
         float target = cruise;
+        if (contactHold > 0f)
+        {
+            // A kinematic car can't be pushed back, so it must not keep driving into anything it touches.
+            contactHold -= dt;
+            speed = 0f;
+            v.kinematicSpeed = 0f;
+            return;
+        }
 
         // Anything ahead in our lane? (people, cars, the player, police)
         float look = 4f + speed * 1.3f;
@@ -76,6 +85,21 @@ public class TrafficAgent : MonoBehaviour
         }
         v.kinematicSpeed = speed;
         Place();
+    }
+
+    private void OnCollisionStay(Collision c) => CheckContact(c);
+    private void OnCollisionEnter(Collision c) => CheckContact(c);
+
+    private void CheckContact(Collision c)
+    {
+        if (v == null || v.PhysicsMode || c.contactCount == 0) return;
+        var other = c.collider.GetComponentInParent<Vehicle>();
+        bool driven = other != null && other.PhysicsMode;
+        bool player = c.collider.GetComponentInParent<PlayerController>() != null;
+        if (!driven && !player) return;
+        // Only stop for things in front or beside us, not for something rear-ending us.
+        Vector3 to = c.GetContact(0).point - transform.position;
+        if (Vector3.Dot(to, transform.forward) > -v.length * 0.35f) contactHold = 1.2f;
     }
 
     private void Place()

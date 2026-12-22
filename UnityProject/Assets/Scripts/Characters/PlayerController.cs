@@ -12,20 +12,27 @@ public class PlayerController : MonoBehaviour
     public static PlayerController Instance;
     public HumanoidRig rig;
     public Vehicle vehicle;
-    public float walkSpeed = 2.2f, runSpeed = 6.8f;
+    public float walkSpeed = 3.0f, runSpeed = 6.6f;
     public Interactable focus;
 
     private CharacterController cc;
     private Vector3 velocity;
+    private Vector3 groundVelocity; // smoothed horizontal velocity: people speed up and slow down, they don't snap
     private float punchCooldown;
     private AudioSource engine;
 
     public bool InVehicle => vehicle != null;
     public Vector3 Position => InVehicle ? vehicle.transform.position : transform.position;
+    // Subham: blue plaid shirt with rolled sleeves worn untucked, blue jeans, white sneakers,
+    // full trimmed beard, swept-up hair and a black smartwatch on the left wrist.
     public static readonly HumanStyle Style = new HumanStyle
     {
-        skin = new Color(0.58f, 0.41f, 0.29f), shirt = new Color(0.55f, 0.12f, 0.15f), pants = new Color(0.18f, 0.24f, 0.42f),
-        hair = new Color(0.05f, 0.04f, 0.04f), height = 1.74f,
+        skin = new Color(0.74f, 0.54f, 0.4f), hair = new Color(0.07f, 0.05f, 0.04f), height = 1.74f, build = 1.12f,
+        pattern = ClothPattern.Plaid, shirt = new Color(0.16f, 0.34f, 0.66f), shirtDark = new Color(0.07f, 0.15f, 0.38f), shirtLight = new Color(0.68f, 0.78f, 0.92f),
+        sleeves = Sleeves.Rolled, collar = true, untucked = true, detailed = true,
+        jeans = true, pants = new Color(0.24f, 0.42f, 0.7f),
+        shoes = Footwear.Sneakers, shoeColor = new Color(0.94f, 0.94f, 0.92f), shoeAccent = new Color(0.45f, 0.52f, 0.66f),
+        beard = true, moustache = true, quiff = true, watch = true, pocketsIdle = true, faceSeed = 1803,
     };
 
     public static PlayerController Create(Vector3 pos, Quaternion rot)
@@ -36,6 +43,7 @@ public class PlayerController : MonoBehaviour
         cc.height = 1.8f; cc.radius = 0.32f; cc.center = new Vector3(0, 0.92f, 0); cc.stepOffset = 0.35f; cc.slopeLimit = 50f;
         var pc = rig.gameObject.AddComponent<PlayerController>();
         pc.rig = rig;
+        rig.neverCull = true;
         return pc;
     }
 
@@ -59,10 +67,19 @@ public class PlayerController : MonoBehaviour
         Vector3 right = cam != null ? Vector3.ProjectOnPlane(cam.right, Vector3.up).normalized : Vector3.right;
         Vector3 move = Vector3.ClampMagnitude(fwd * v + right * h, 1f);
         bool sprint = Input.GetKey(KeyCode.LeftShift);
-        float speed = (sprint ? runSpeed : (move.sqrMagnitude > 0.01f ? 4.2f : walkSpeed));
-        Vector3 horizontal = move * speed;
+        bool stroll = !sprint && Input.GetKey(KeyCode.C); // hold C to walk slowly
+        float speed = sprint ? runSpeed : stroll ? 1.5f : walkSpeed;
+        Vector3 wanted = move * speed;
+        // Accelerate/decelerate over a few frames (faster when stopping), less control in the air.
+        float accel = (wanted.sqrMagnitude < groundVelocity.sqrMagnitude ? 16f : 10f) * (cc.isGrounded ? 1f : 0.3f);
+        groundVelocity = Vector3.MoveTowards(groundVelocity, wanted, accel * Time.deltaTime);
+        Vector3 horizontal = groundVelocity;
         if (move.sqrMagnitude > 0.01f)
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(move), 12f * Time.deltaTime);
+        {
+            // Turn quickly at walking pace, more gradually at a sprint.
+            float turn = Mathf.Lerp(12f, 7f, groundVelocity.magnitude / runSpeed);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(move), turn * Time.deltaTime);
+        }
 
         if (cc.isGrounded)
         {
@@ -70,8 +87,11 @@ public class PlayerController : MonoBehaviour
             if (!InputBlocked && Input.GetKeyDown(KeyCode.Space)) velocity.y = 5.2f;
         }
         velocity.y += Physics.gravity.y * Time.deltaTime;
-        cc.Move((horizontal + Vector3.up * velocity.y) * Time.deltaTime);
-        rig.Animate(horizontal.magnitude);
+        CollisionFlags flags = cc.Move((horizontal + Vector3.up * velocity.y) * Time.deltaTime);
+        // Walking into a wall shouldn't keep the legs running at full speed.
+        if ((flags & CollisionFlags.Sides) != 0) groundVelocity = Vector3.Lerp(groundVelocity, Vector3.zero, 8f * Time.deltaTime);
+        rig.grounded = cc.isGrounded || velocity.y < -1.5f && velocity.y > -4f;
+        rig.Animate(new Vector3(cc.velocity.x, 0, cc.velocity.z).magnitude);
 
         if (InputBlocked) { focus = null; return; }
 
@@ -167,7 +187,7 @@ public class PlayerController : MonoBehaviour
         transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(v.transform.forward, Vector3.up));
         rig.transform.Find("Model").gameObject.SetActive(true);
         cc.enabled = true;
-        velocity = Vector3.zero;
+        velocity = Vector3.zero; groundVelocity = Vector3.zero;
     }
 
     private void DriveUpdate()
@@ -198,6 +218,6 @@ public class PlayerController : MonoBehaviour
         cc.enabled = false;
         transform.SetPositionAndRotation(pos, rot);
         cc.enabled = true;
-        velocity = Vector3.zero;
+        velocity = Vector3.zero; groundVelocity = Vector3.zero;
     }
 }

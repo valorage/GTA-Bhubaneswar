@@ -57,7 +57,7 @@ public class GameBootstrap : MonoBehaviour
         sun.shadowStrength = 0.75f;
         gm.sun = sun;
         RenderSettings.sun = sun;
-        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight; // sky / horizon / ground colours, set by the day cycle
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.Linear;
         RenderSettings.fogStartDistance = 140f;
@@ -73,7 +73,7 @@ public class GameBootstrap : MonoBehaviour
             RenderSettings.skybox = mat;
         }
         else RenderSettings.skybox = null;
-        QualitySettings.shadowDistance = 110f;
+        QualitySettings.shadowDistance = 80f; // far shadows are barely visible through the haze but cost a lot in WebGL
         QualitySettings.shadows = ShadowQuality.All;
         QualitySettings.shadowResolution = ShadowResolution.High;
     }
@@ -110,6 +110,7 @@ public class GameBootstrap : MonoBehaviour
         {
             skin = new Color(0.6f, 0.43f, 0.3f), shirt = new Color(0.85f, 0.35f, 0.45f), pants = new Color(0.85f, 0.35f, 0.45f),
             hair = new Color(0.08f, 0.07f, 0.07f), female = true, height = 1.56f, accent = new Color(0.95f, 0.8f, 0.2f),
+            shoes = Footwear.Sandals, shoeColor = new Color(0.5f, 0.3f, 0.2f), faceSeed = 11, detailed = true,
         };
         StoryCast.Maa = Pedestrian.Spawn(cast, maaStyle, CityMap.MaaSpot, Quaternion.Euler(0, -90, 0), true, "Maa");
         StoryCast.Maa.important = true;
@@ -118,6 +119,8 @@ public class GameBootstrap : MonoBehaviour
         {
             skin = new Color(0.52f, 0.37f, 0.26f), shirt = new Color(0.95f, 0.95f, 0.92f), pants = new Color(0.25f, 0.45f, 0.35f),
             hair = new Color(0.35f, 0.35f, 0.35f), lungi = true, height = 1.68f,
+            collar = true, sleeves = Sleeves.Short, untucked = true, build = 1.18f, moustache = true, glasses = true, hairStyle = HairStyle.Receding,
+            shoes = Footwear.Sandals, shoeColor = new Color(0.3f, 0.22f, 0.15f), faceSeed = 21, detailed = true,
         };
         StoryCast.Shopkeeper = Pedestrian.Spawn(cast, bapiStyle, CityMap.ShopkeeperSpot, Quaternion.Euler(0, 180, 0), true, "Bapi Bhai");
         AiNpc.Attach(StoryCast.Shopkeeper, "bapi_bhai", "Bapi Bhai", 3.3f);
@@ -126,6 +129,8 @@ public class GameBootstrap : MonoBehaviour
         {
             skin = new Color(0.45f, 0.31f, 0.21f), shirt = new Color(0.9f, 0.85f, 0.6f), pants = new Color(0.9f, 0.9f, 0.85f),
             hair = new Color(0.2f, 0.2f, 0.2f), lungi = true, height = 1.65f,
+            vest = true, beardStyle = BeardStyle.Stubble, moustache = true, hairStyle = HairStyle.Curly, build = 0.96f,
+            shoes = Footwear.Sandals, shoeColor = new Color(0.3f, 0.22f, 0.15f), faceSeed = 31,
         };
         var chai = Pedestrian.Spawn(cast, chaiStyle, CityMap.ChaiwalaSpot, Quaternion.Euler(0, 0, 0), true, "Mama");
         AiNpc.Attach(chai, "mama_chaiwala", "Mama (chai stall)", 3.2f);
@@ -134,6 +139,8 @@ public class GameBootstrap : MonoBehaviour
         {
             skin = new Color(0.5f, 0.35f, 0.24f), shirt = new Color(0.2f, 0.3f, 0.5f), pants = new Color(0.2f, 0.3f, 0.5f),
             hair = Color.black, height = 1.72f, cap = true,
+            sleeves = Sleeves.Long, collar = true, beardStyle = BeardStyle.Goatee, moustache = true, watch = true,
+            shoes = Footwear.Sneakers, shoeColor = new Color(0.3f, 0.3f, 0.32f), shoeAccent = new Color(0.8f, 0.4f, 0.1f), faceSeed = 41, detailed = true,
         };
         StoryCast.Rabi = Pedestrian.Spawn(cast, rabiStyle, CityMap.GarageSpot + new Vector3(2.5f, 0, -1.5f), Quaternion.Euler(0, 0, 0), true, "Rabi");
         StoryCast.Rabi.important = true;
@@ -142,6 +149,8 @@ public class GameBootstrap : MonoBehaviour
         {
             skin = new Color(0.48f, 0.33f, 0.22f), shirt = new Color(0.95f, 0.75f, 0.1f), pants = new Color(0.1f, 0.1f, 0.12f),
             hair = Color.black, height = 1.8f,
+            collar = true, sleeves = Sleeves.Rolled, untucked = true, jeans = true, build = 1.1f, beardStyle = BeardStyle.Goatee, moustache = true,
+            hairStyle = HairStyle.SidePart, watch = true, shoes = Footwear.Formal, shoeColor = new Color(0.25f, 0.12f, 0.06f), faceSeed = 51, detailed = true,
         };
         StoryCast.Jagu = Pedestrian.Spawn(cast, jaguStyle, CityMap.JaguSpot, Quaternion.Euler(0, 90, 0), true, "Jagu Bhai");
         StoryCast.Jagu.important = true;

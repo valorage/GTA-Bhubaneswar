@@ -353,7 +353,7 @@ public class Hud : MonoBehaviour
         GUI.DrawTexture(r, Solid(new Color(0, 0, 0, 0.6f)));
         string text =
             "<b>CONTROLS</b>  (F1 to hide)\n" +
-            "WASD  move / drive\nShift  run\nSpace  jump / handbrake\nMouse  look\n" +
+            "WASD  move / drive\nShift  run   C  walk slowly\nSpace  jump / handbrake\nMouse  look\n" +
             "E  talk / use\nF  get in or out of a vehicle\n(also steals vehicles!)\nLeft click / Q  punch\nH  horn\nM  map\n" +
             "Esc  free the mouse cursor\nR  retry a failed mission\nF9  delete save";
         Shadowed(new Rect(r.x + 18 * s, r.y + 12 * s, r.width - 36 * s, r.height - 24 * s), text, Style(18, Color.white, FontStyle.Normal, TextAnchor.UpperLeft, true));

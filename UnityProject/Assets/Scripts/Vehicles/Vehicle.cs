@@ -33,6 +33,9 @@ public class Vehicle : MonoBehaviour
     public float kinematicSpeed;
     public Rigidbody rb;
     private float wheelSpin;
+    private float steerSmoothed;
+    private Vector3 contactNormal;
+    private float contactTime = -10f;
     private static PhysicMaterial slick;
 
     public bool PhysicsMode => !rb.isKinematic;
@@ -75,30 +78,56 @@ public class Vehicle : MonoBehaviour
         float fwdSpeed = Vector3.Dot(v, fwd);
         float latSpeed = Vector3.Dot(v, right);
 
+        // Ease the steering in and out instead of snapping it from the raw key state.
+        steerSmoothed = Mathf.MoveTowards(steerSmoothed, steer, (Mathf.Abs(steer) > Mathf.Abs(steerSmoothed) ? 3.5f : 6f) * dt);
+
         float target = throttle >= 0 ? throttle * maxSpeed : throttle * maxSpeed * 0.35f;
         float rate;
         if (handbrake) { target = 0; rate = brakeDecel * 1.2f; }
         else if (Mathf.Abs(throttle) < 0.05f) rate = 3f;                      // coasting
         else if (fwdSpeed * target < -0.1f) rate = brakeDecel;                // braking against motion
-        else rate = Mathf.Abs(target) > Mathf.Abs(fwdSpeed) ? accel : 4f;
+        else rate = Mathf.Abs(target) > Mathf.Abs(fwdSpeed) ? accel * AccelCurve(fwdSpeed) : 4f;
         fwdSpeed = Mathf.MoveTowards(fwdSpeed, target, rate * dt);
         latSpeed = Mathf.MoveTowards(latSpeed, 0f, (handbrake ? grip * 0.25f : grip) * dt);
 
         Vector3 nv = fwd * fwdSpeed + right * latSpeed;
+        // Touching a wall: slide along it instead of being pushed back into it every step
+        // (that fight is what made the car jitter, stick and then lurch).
+        if (Time.time - contactTime < 0.12f)
+        {
+            Vector3 n = Vector3.ProjectOnPlane(contactNormal, Vector3.up).normalized;
+            float into = Vector3.Dot(nv, -n);
+            if (into > 0f) nv += n * into;
+        }
         nv.y = Mathf.Min(v.y, 0.5f);
         rb.velocity = nv;
         rb.angularVelocity = Vector3.zero;
 
         float speedFactor = Mathf.Clamp01(Mathf.Abs(fwdSpeed) / 3f) * Mathf.Sign(fwdSpeed);
         float highSpeedDamp = 1f - 0.45f * Mathf.Clamp01(Mathf.Abs(fwdSpeed) / maxSpeed);
-        float yaw = steer * turnRate * speedFactor * highSpeedDamp * (handbrake ? 1.4f : 1f) * dt;
+        float yaw = steerSmoothed * turnRate * speedFactor * highSpeedDamp * (handbrake ? 1.4f : 1f) * dt;
         rb.MoveRotation(rb.rotation * Quaternion.Euler(0, yaw, 0));
 
-        // Keep upright and on the ground plane.
-        if (transform.position.y < -0.5f || transform.position.y > 3f)
+        // Fell through or got launched: put it back on the road through the rigidbody (no teleport pop).
+        Vector3 p = rb.position;
+        if (p.y < -0.5f || p.y > 3f)
         {
-            Vector3 p = transform.position; p.y = 0.05f; transform.position = p;
+            p.y = 0.05f;
+            rb.position = p;
+            rb.velocity = new Vector3(nv.x, 0f, nv.z);
         }
+    }
+
+    /// <summary>Strong pull away from rest, tapering near top speed, so speed builds smoothly.</summary>
+    private float AccelCurve(float fwdSpeed) => Mathf.Lerp(1.25f, 0.55f, Mathf.Clamp01(Mathf.Abs(fwdSpeed) / maxSpeed));
+
+    private void OnCollisionStay(Collision c)
+    {
+        if (!PhysicsMode || c.contactCount == 0) return;
+        // Only static scenery or other heavy things count as walls for sliding.
+        if (c.rigidbody != null && !c.rigidbody.isKinematic) return;
+        contactNormal = c.GetContact(0).normal;
+        contactTime = Time.time;
     }
 
     private void Update()
@@ -108,13 +137,14 @@ public class Vehicle : MonoBehaviour
         foreach (Transform w in wheels) w.localRotation = Quaternion.Euler(wheelSpin, 0, 90);
         if (twoWheeler && body != null)
         {
-            float lean = PhysicsMode ? -steer * Mathf.Clamp01(Mathf.Abs(speed) / 8f) * 18f : 0f;
+            float lean = PhysicsMode ? -steerSmoothed * Mathf.Clamp01(Mathf.Abs(speed) / 8f) * 18f : 0f;
             body.localRotation = Quaternion.Slerp(body.localRotation, Quaternion.Euler(0, 0, lean), 6f * Time.deltaTime);
         }
     }
 
     private void OnCollisionEnter(Collision c)
     {
+        if (PhysicsMode && c.contactCount > 0) { contactNormal = c.GetContact(0).normal; contactTime = Time.time; }
         if (!playerDriven) return;
         float impact = c.relativeVelocity.magnitude;
         var target = c.collider.GetComponentInParent<MissionTarget>();

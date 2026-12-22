@@ -82,6 +82,36 @@
         { "speaker": "Rabi", "odiaRoman": "Bhala kalu. Jagu Bhai khusi hebe. Ei nia tora paanch sha.", "english": "Smart choice. Jagu Bhai will be pleased. Here's your five hundred." },
         { "speaker": "Constable", "odiaRoman": "Ruk! Checking chaluchhi. Sei parcel re kana achhi?", "english": "Stop! This is a checkpoint. What's in that parcel?" }
       ]
+    },
+    {
+      "id": "mamu_station",
+      "title": "Mamu Asuchhanti",
+      "giver": "Maa",
+      "summary": "Fetch Mamu from the railway station on the scooty, with a Dahibara Aloodum stop on the way home.",
+      "reward": 200,
+      "intro": [
+        { "speaker": "Maa", "odiaRoman": "Subham, tora Mamu aaji Puri ru train re aasuchhanti. Station ku jaa, taanku nei aa.", "english": "Subham, your Mamu is coming by train from Puri today. Go to the station and bring him home." },
+        { "speaker": "Maa", "odiaRoman": "Scooty nei jaa. Dhire chalaibu, Mamu pachhare basithibe, race karibu nahin!", "english": "Take the scooty. Ride slowly, Mamu will be sitting behind you, no racing!" },
+        { "speaker": "Subham", "odiaRoman": "Haan Maa, ebe jauchhi.", "english": "Yes Maa, I'm going now." }
+      ],
+      "outro": [
+        { "speaker": "Maa", "odiaRoman": "Aare Bhai, aasigalu! Bata re kichhi asubidha hela nahin ta?", "english": "Brother, you've arrived! No trouble on the way?" },
+        { "speaker": "Mamu", "odiaRoman": "Ei nia Subham, tora paain gote chhota upahar.", "english": "Here Subham, a little gift for you." },
+        { "speaker": "Maa", "odiaRoman": "Jaa, haata goda dhoi aa. Khaiba thaa hela.", "english": "Go wash your hands and feet. Food is ready." }
+      ],
+      "extra": [
+        { "speaker": "Mamu", "odiaRoman": "Aare Subham! Kete bada hei galu re! Chaal, ghara chaal.", "english": "Hey Subham! Look how big you've grown! Come on, let's go home." },
+        { "speaker": "Mamu", "odiaRoman": "Kintu suna, bata re Dahibara Aloodum na khaile ei trip adha!", "english": "But listen, this trip is incomplete without Dahibara Aloodum on the way!" },
+        { "speaker": "Mamu", "odiaRoman": "Mu ete bag dhari chalibi ki? Scooty kouthi?", "english": "Am I supposed to walk with all these bags? Where's the scooty?" },
+        { "speaker": "Mamu", "odiaRoman": "Ei Subham, mote chhadi kouthi jauchu?", "english": "Hey Subham, where are you going without me?" },
+        { "speaker": "Dahibara wala", "odiaRoman": "Aasantu aasantu! Garam garam dahibara, aloodum, ghuguni, upare sev aau piaja.", "english": "Come, come! Hot dahibara, aloodum and ghuguni, topped with sev and onion." },
+        { "speaker": "Mamu", "odiaRoman": "Dui plate de bhai, tike besi lanka.", "english": "Two plates, brother, with a bit of extra chilli." },
+        { "speaker": "Subham", "odiaRoman": "Uff, ki swad! Mamu, tume sabu bele thik jaga jaana.", "english": "Wow, what taste! Mamu, you always know the right spot." },
+        { "speaker": "Mamu", "odiaRoman": "Haha! Chaal ebe, tora Maa apekhya karuthibe.", "english": "Haha! Let's go now, your Maa will be waiting." },
+        { "speaker": "Mamu", "odiaRoman": "Dhire re! Mo haada bhangibu ki?", "english": "Slow down! Do you want to break my bones?" },
+        { "speaker": "Mamu", "odiaRoman": "Tora pua mote Dahibara Aloodum khuaila. Bhala pila!", "english": "Your son treated me to Dahibara Aloodum. Good boy!" },
+        { "speaker": "Mamu", "odiaRoman": "Tora pua ra pocket khali, mu hin Dahibara Aloodum khuaili! Haha.", "english": "Your son's pocket was empty, so I paid for the Dahibara Aloodum! Haha." }
+      ]
     }
   ]
 }

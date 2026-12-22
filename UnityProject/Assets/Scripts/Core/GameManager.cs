@@ -183,7 +183,13 @@ public class GameManager : MonoBehaviour
         float day = Mathf.Clamp01(elevation * 3f + 0.2f);
         sun.intensity = Mathf.Lerp(0f, 1.15f, day);
         sun.color = Color.Lerp(new Color(1f, 0.6f, 0.35f), new Color(1f, 0.96f, 0.88f), Mathf.Clamp01(elevation * 2.5f));
-        RenderSettings.ambientLight = Color.Lerp(new Color(0.12f, 0.14f, 0.22f), new Color(0.62f, 0.62f, 0.6f), day);
+        // Trilight ambient: blue-ish from the sky, warm bounce from the ground, so shaded sides of
+        // buildings and people keep their shape instead of going flat grey.
+        float golden = Mathf.Clamp01(1f - Mathf.Abs(elevation) * 3f) * day; // sunrise / sunset tint
+        RenderSettings.ambientSkyColor = Color.Lerp(new Color(0.1f, 0.12f, 0.22f), new Color(0.58f, 0.66f, 0.8f), day);
+        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(0.1f, 0.1f, 0.16f), Color.Lerp(new Color(0.6f, 0.6f, 0.58f), new Color(0.75f, 0.55f, 0.42f), golden), day);
+        RenderSettings.ambientGroundColor = Color.Lerp(new Color(0.06f, 0.05f, 0.06f), new Color(0.42f, 0.36f, 0.3f), day);
+        RenderSettings.ambientLight = RenderSettings.ambientEquatorColor;
         Color fog = Color.Lerp(new Color(0.05f, 0.06f, 0.1f), new Color(0.75f, 0.8f, 0.85f), day);
         RenderSettings.fogColor = fog;
         if (Camera.main != null && Camera.main.clearFlags == CameraClearFlags.SolidColor) Camera.main.backgroundColor = fog;

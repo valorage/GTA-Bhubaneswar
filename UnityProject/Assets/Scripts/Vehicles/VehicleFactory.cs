@@ -40,6 +40,14 @@ public static class VehicleFactory
             case VehicleKind.Bus: Bus(v); break;
             case VehicleKind.PoliceJeep: Jeep(v); break;
         }
+        // Lights, hubs and trim are too small to cast visible shadows: skip them in the shadow pass.
+        foreach (Renderer r in go.GetComponentsInChildren<Renderer>())
+        {
+            string n = r.gameObject.name;
+            if (n == "Hub" || n.Contains("light") || n.Contains("Light") || n == "Handlebar" || n == "Exhaust" || n == "Fork"
+                || n.StartsWith("Siren") || n == "Taxi sign" || n == "Stripe" || n == "Band" || n == "Route board" || n == "Windscreen")
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
         return v;
     }
 
@@ -207,9 +215,11 @@ public static class VehicleFactory
         {
             Transform bust = new GameObject("Driver").transform; bust.SetParent(v.body, false);
             bust.localPosition = v.seatLocal;
-            Build.Box("Shoulders", bust, new Vector3(0, 0.4f, 0), new Vector3(0.42f, 0.42f, 0.24f), style.shirt);
+            Build.Prim(PrimitiveType.Cube, "Shoulders", bust, new Vector3(0, 0.4f, 0), new Vector3(0.42f, 0.42f, 0.24f), Clothes.Shirt(style, false));
             Build.Ball("Head", bust, new Vector3(0, 0.75f, 0), new Vector3(0.24f, 0.28f, 0.25f), style.skin);
             Build.Ball("Hair", bust, new Vector3(0, 0.8f, -0.02f), new Vector3(0.26f, 0.2f, 0.26f), style.hair);
+            if (style.beard || style.beardStyle == BeardStyle.Full)
+                Build.Ball("Beard", bust, new Vector3(0, 0.68f, 0.01f), new Vector3(0.26f, 0.2f, 0.235f), style.hair);
             if (style.police) Build.Cyl("Cap", bust, new Vector3(0, 0.88f, 0), 0.27f, 0.1f, new Color(0.65f, 0.55f, 0.38f));
             v.driverBust = bust;
         }

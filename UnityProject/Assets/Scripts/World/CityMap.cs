@@ -54,6 +54,10 @@ public static class CityMap
     public static readonly Vector3 JaguSpot = new Vector3(-163, 0, -24);
     public static readonly Vector3 ScooterAtHome = new Vector3(109.6f, 0, 67f);
     public static readonly Vector3 ScooterAtBusStop = new Vector3(32f, 0, 11.2f);
+    // Mission 4: Mamu arrives by train; a dahibara-aloodum cart on the Station Road shoulder (clear of the +4 m lane).
+    public static readonly Vector3 MamuPickupSpot = new Vector3(-165f, 0, 6f);
+    public static readonly Vector3 DahibaraCart = new Vector3(-70f, 0, 7.3f);
+    public static readonly Vector3 DahibaraCartFront = new Vector3(-70f, 0, 5.6f);
 
     public static readonly Rect[] Reserved =
     {
